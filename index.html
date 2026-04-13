@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Algorithmes de tri</title>
+<link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/print.css" media="print" rel="stylesheet"/>
+</head>
+<body class="theme-powershell" id="top">
+<a aria-label="Retour en haut" class="back-to-top" href="#top">↑</a>
+<header class="topbar">
+<div class="topbar-inner">
+<section aria-label="Informations principales de la leçon" class="page-identity-strip page-identity-strip-topbar">
+<article class="identity-card identity-card-person">
+<div class="identity-media">
+<img alt="Anis Ghaieb" src="img/anis.png"/>
+</div>
+<div class="identity-copy">
+<strong>Anis Ghaieb</strong>
+<span>baniss2002@gmail.com</span>
+</div>
+</article>
+<article class="identity-card identity-card-course">
+<div class="identity-copy">
+<strong>Programmation I : introduction aux algorithmes</strong>
+</div>
+</article>
+<article class="identity-card identity-card-college">
+<div aria-label="Collège Universel" class="identity-media identity-media-logo">
+<img alt="Logo du Collège Universel" src="img/college.png"/>
+</div>
+<div class="identity-copy">
+<strong>Collège Universel</strong>
+<span>Campus Montréal</span>
+</div>
+</article>
+</section>
+</div>
+</header>
+<main class="document document-powershell">
+<header class="document-header document-header-hybrid">
+<section aria-label="Présentation de la leçon" class="hero-wrap hero-wrap-powershell hero-wrap-overlay">
+<div class="hero-image-box hero-image-box-overlay hero-image-box-triple">
+<div aria-label="Visuel principal de la leçon" class="hero-split-banner">
+<figure class="hero-split-item hero-split-side hero-split-left">
+<img alt="Icônes technologiques complémentaires à gauche" src="img/icones2.png"/>
+</figure>
+<figure class="hero-split-item hero-split-center">
+<img alt="Bannière technologique centrale de la leçon" id="heroImage" src="img/bann-milieu.png"/>
+</figure>
+<figure class="hero-split-item hero-split-side hero-split-right">
+<img alt="Icônes technologiques complémentaires à droite" src="img/icones1.png"/>
+</figure>
+</div>
+</div>
+<section class="hero-title-panel">
+<div class="hero-kicker-badge">Cours</div>
+<h1 class="lesson-title-hybrid hero-title-overlay">Algorithmes de tri</h1>
+</section>
+<section class="lesson-intro-box lesson-intro-box-fullwidth">
+<p class="lesson-subtitle-hybrid">Cette leçon introduit les bases des algorithmes de tri à partir de trois méthodes fondamentales : le tri à bulles, le tri par sélection et le tri par insertion. L’objectif est de comprendre leur logique, de suivre leur fonctionnement pas à pas, puis de lire leur pseudocode et leur implémentation en Python.</p>
+</section>
+</section>
+<section aria-label="Vue d’ensemble de la leçon" class="document-overview" id="sommaire">
+<div class="overview-panel">
+<h2 class="overview-title">Table des matières</h2>
+<nav aria-label="Table des matières de la leçon" class="toc-nav">
+<ul class="toc-list">
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-1">Introduction aux algorithmes de tri</a></li>
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-2">Tri à bulles</a></li>
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-3">Tri par sélection</a></li>
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-4">Tri par insertion</a></li>
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-5">Autres méthodes de tri : au-delà des classiques</a></li>
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-6">Points clés à retenir</a></li>
+<li class="toc-item toc-level-1"><a class="toc-link" href="#qcm-final">QCM final de validation</a></li>
+</ul>
+</nav>
+</div>
+<div class="overview-panel">
+<h2 class="overview-title">Objectifs de la leçon</h2>
+<ul class="goal-list">
+<li>Expliquer le rôle d’un algorithme de tri dans l’organisation des données.</li>
+<li>Décrire le fonctionnement du tri à bulles.</li>
+<li>Décrire le fonctionnement du tri par sélection.</li>
+<li>Décrire le fonctionnement du tri par insertion.</li>
+<li>Suivre une démonstration détaillée étape par étape.</li>
+<li>Lire un pseudocode de tri et son équivalent Python.</li>
+<li>Distinguer les idées générales du tri rapide et du tri par fusion.</li>
+<li>Comparer les méthodes étudiées à l’aide de leurs principes respectifs.</li>
+</ul>
+</div>
+</section>
+</header>
+<section class="part" id="partie-1">
+<div class="part-header"><h2 class="part-title">Introduction aux algorithmes de tri</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Pourquoi trier des données ?</h3>
+<div class="section-body">
+<p>Les algorithmes de tri sont essentiels pour l’organisation et l’optimisation des données dans de nombreux domaines de l’informatique. Cette leçon présente trois méthodes fondamentales : le tri à bulles, le tri par sélection et le tri par insertion.</p>
+<div class="callout spaced-block lesson-callout"><strong>Idée directrice :</strong> dans les trois cas, l’objectif est le même : transformer une liste désordonnée en une liste ordonnée, ici dans l’ordre croissant.</div>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Trois approches fondamentales étudiées</h3>
+<div class="section-body">
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Méthode</th>
+<th>Principe général</th>
+<th>Particularité mise en avant dans la leçon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tri à bulles</td>
+<td>Comparer des éléments adjacents et les échanger s’ils sont dans le mauvais ordre.</td>
+<td>Très simple à comprendre et à implémenter.</td>
+</tr>
+<tr>
+<td>Tri par sélection</td>
+<td>Chercher le plus petit élément restant puis le placer à la bonne position.</td>
+<td>Réduit le nombre d’échanges nécessaires.</td>
+</tr>
+<tr>
+<td>Tri par insertion</td>
+<td>Construire progressivement une partie triée en insérant chaque nouvel élément à sa place.</td>
+<td>Particulièrement efficace pour des listes partiellement triées.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</div>
+</section>
+<section class="part" id="partie-2">
+<div class="part-header"><h2 class="part-title">Tri à bulles</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Explication</h3>
+<div class="section-body">
+<p>Le tri à bulles est l’un des algorithmes de tri les plus simples à comprendre et à implémenter. Son principe repose sur la comparaison répétée des éléments adjacents dans une liste. Si un élément est plus grand que l’élément voisin suivant, les deux valeurs sont échangées. Le processus se répète jusqu’à ce que la liste entière soit triée.</p>
+<div class="callout spaced-block final-callout"><strong>À retenir :</strong> quand un passage complet n’entraîne plus aucun échange, cela signifie que la liste est déjà ordonnée.</div>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Algorithme</h3>
+<div class="section-body">
+<div class="callout lesson-callout">
+<p><strong>Entrée :</strong> une liste L de n éléments numériques.</p>
+<p><strong>Sortie :</strong> la liste L triée dans l’ordre croissant.</p>
+</div>
+<ol>
+<li>Poser n égal à la longueur de la liste.</li>
+<li>Répéter les passages tant qu’un échange a été effectué au tour précédent.</li>
+<li>Pour chaque i allant de 0 à n - 2, comparer L[i] et L[i+1].</li>
+<li>Si L[i] est plus grand que L[i+1], échanger les deux éléments puis noter qu’un échange a eu lieu.</li>
+<li>Arrêter lorsque le drapeau d’échange reste faux après un passage complet.</li>
+</ol>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Démonstration détaillée</h3>
+<div class="section-body"><div class="tri-bulle-compact"><div class="page">
+<header class="hero">
+<div>
+<p class="badge">Algorithme</p>
+<p class="explication">
+          On compare deux voisins. Si la case de gauche est plus grande, on échange.
+        </p>
+</div>
+<div class="mini-panel">
+<span class="mini-label">Liste initiale</span>
+<div class="array">
+<span class="cell compare-left">7</span>
+<span class="cell compare-right">2</span>
+<span class="cell">8</span>
+<span class="cell">5</span>
+<span class="cell">4</span>
+</div>
+</div>
+</header>
+<section class="board"><section class="passage-group passage-group-1"><div class="passage-title">Passage 1</div><div class="passage-grid"><article class="step passage-1">
+<div class="meta">Passage 1 • Étape 1</div>
+<h2>Comparer 7 et 2</h2>
+<p class="rule">7 &gt; 2 → échange</p>
+<div class="array">
+<span class="cell compare-left">7</span>
+<span class="cell compare-right">2</span>
+<span class="cell">8</span>
+<span class="cell">5</span>
+<span class="cell">4</span>
+</div>
+<div class="arrow">↓</div>
+<div class="array">
+<span class="cell sorted-soft">2</span>
+<span class="cell sorted-soft">7</span>
+<span class="cell">8</span>
+<span class="cell">5</span>
+<span class="cell">4</span>
+</div>
+</article><article class="step passage-1">
+<div class="meta">Passage 1 • Étape 2</div>
+<h2>Comparer 7 et 8</h2>
+<p class="rule neutral">7 &lt; 8 → aucun échange</p>
+<div class="array">
+<span class="cell">2</span>
+<span class="cell compare-left">7</span>
+<span class="cell compare-right">8</span>
+<span class="cell">5</span>
+<span class="cell">4</span>
+</div>
+<div class="arrow neutral">↓</div>
+<div class="array">
+<span class="cell">2</span>
+<span class="cell">7</span>
+<span class="cell">8</span>
+<span class="cell">5</span>
+<span class="cell">4</span>
+</div>
+</article><article class="step passage-1">
+<div class="meta">Passage 1 • Étape 3</div>
+<h2>Comparer 8 et 5</h2>
+<p class="rule">8 &gt; 5 → échange</p>
+<div class="array">
+<span class="cell">2</span>
+<span class="cell">7</span>
+<span class="cell compare-left">8</span>
+<span class="cell compare-right">5</span>
+<span class="cell">4</span>
+</div>
+<div class="arrow">↓</div>
+<div class="array">
+<span class="cell">2</span>
+<span class="cell">7</span>
+<span class="cell sorted-soft">5</span>
+<span class="cell sorted-soft">8</span>
+<span class="cell">4</span>
+</div>
+</article><article class="step passage-1">
+<div class="meta">Passage 1 • Étape 4</div>
+<h2>Comparer 8 et 4</h2>
+<p class="rule">8 &gt; 4 → échange</p>
+<div class="array">
+<span class="cell">2</span>
+<span class="cell">7</span>
+<span class="cell">5</span>
+<span class="cell compare-left">8</span>
+<span class="cell compare-right">4</span>
+</div>
+<div class="arrow">↓</div>
+<div class="array">
+<span class="cell">2</span>
+<span class="cell">7</span>
+<span class="cell">5</span>
+<span class="cell sorted-soft">4</span>
+<span class="cell locked">8</span>
+</div>
+</article></div></section><section class="passage-group passage-group-2"><div class="passage-title">Passage 2</div><div class="passage-grid"><article class="step passage-2">
+<div class="meta">Passage 2 • Étape 5</div>
+<h2>Comparer 2 et 7</h2>
+<p class="rule neutral">2 &lt; 7 → aucun échange</p>
+<div class="array">
+<span class="cell compare-left">2</span>
+<span class="cell compare-right">7</span>
+<span class="cell">5</span>
+<span class="cell">4</span>
+<span class="cell locked">8</span>
+</div>
+<div class="arrow neutral">↓</div>
+<div class="array">
+<span class="cell">2</span>
+<span class="cell">7</span>
+<span class="cell">5</span>
+<span class="cell">4</span>
+<span class="cell locked">8</span>
+</div>
+</article><article class="step passage-2">
+<div class="meta">Passage 2 • Étape 6</div>
+<h2>Comparer 7 et 5</h2>
+<p class="rule">7 &gt; 5 → échange</p>
+<div class="array">
+<span class="cell">2</span>
+<span class="cell compare-left">7</span>
+<span class="cell compare-right">5</span>
+<span class="cell">4</span>
+<span class="cell locked">8</span>
+</div>
+<div class="arrow">↓</div>
+<div class="array">
+<span class="cell">2</span>
+<span class="cell sorted-soft">5</span>
+<span class="cell sorted-soft">7</span>
+<span class="cell">4</span>
+<span class="cell locked">8</span>
+</div>
+</article><article class="step passage-2">
+<div class="meta">Passage 2 • Étape 7</div>
+<h2>Comparer 7 et 4</h2>
+<p class="rule">7 &gt; 4 → échange</p>
+<div class="array">
+<span class="cell">2</span>
+<span class="cell">5</span>
+<span class="cell compare-left">7</span>
+<span class="cell compare-right">4</span>
+<span class="cell locked">8</span>
+</div>
+<div class="arrow">↓</div>
+<div class="array">
+<span class="cell">2</span>
+<span class="cell">5</span>
+<span class="cell sorted-soft">4</span>
+<span class="cell locked">7</span>
+<span class="cell locked">8</span>
+</div>
+</article></div></section><section class="passage-group passage-group-3"><div class="passage-title">Passage 3</div><div class="passage-grid"><article class="step passage-3">
+<div class="meta">Passage 3 • Étape 8</div>
+<h2>Comparer 2 et 5</h2>
+<p class="rule neutral">2 &lt; 5 → aucun échange</p>
+<div class="array">
+<span class="cell compare-left">2</span>
+<span class="cell compare-right">5</span>
+<span class="cell">4</span>
+<span class="cell locked">7</span>
+<span class="cell locked">8</span>
+</div>
+<div class="arrow neutral">↓</div>
+<div class="array">
+<span class="cell">2</span>
+<span class="cell">5</span>
+<span class="cell">4</span>
+<span class="cell locked">7</span>
+<span class="cell locked">8</span>
+</div>
+</article><article class="step passage-3">
+<div class="meta">Passage 3 • Étape 9</div>
+<h2>Comparer 5 et 4</h2>
+<p class="rule">5 &gt; 4 → échange</p>
+<div class="array">
+<span class="cell">2</span>
+<span class="cell compare-left">5</span>
+<span class="cell compare-right">4</span>
+<span class="cell locked">7</span>
+<span class="cell locked">8</span>
+</div>
+<div class="arrow">↓</div>
+<div class="array">
+<span class="cell">2</span>
+<span class="cell sorted-soft">4</span>
+<span class="cell locked">5</span>
+<span class="cell locked">7</span>
+<span class="cell locked">8</span>
+</div>
+</article></div></section><section class="passage-group passage-group-4"><div class="passage-title">Passage 4</div><div class="passage-grid"><article class="step final-step passage-4">
+<div class="meta">Passage 4 • Étape 10</div>
+<h2>Comparer 2 et 4</h2>
+<p class="rule success">2 &lt; 4 → terminé</p>
+<div class="array">
+<span class="cell compare-left">2</span>
+<span class="cell compare-right">4</span>
+<span class="cell locked">5</span>
+<span class="cell locked">7</span>
+<span class="cell locked">8</span>
+</div>
+<div class="arrow success">↓</div>
+<div class="array final">
+<span class="cell locked">2</span>
+<span class="cell locked">4</span>
+<span class="cell locked">5</span>
+<span class="cell locked">7</span>
+<span class="cell locked">8</span>
+</div>
+</article></div></section></section>
+</div></div></div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Écriture du pseudocode et implémentation en Python</h3>
+<div class="section-body">
+<div class="duo-grid">
+<section class="algorithm-embed"><section class="code-window theme-algorithm" data-help-role="Ce bloc résume la logique complète du tri à bulles avant la lecture de l’implémentation Python." data-help-title="Pseudo-code du tri à bulles">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">tri_bulles.algo</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Pseudo-code — tri à bulles</div>
+<div class="code-content algorithm-content">
+<div class="line" data-help-role="Cette ligne annonce les éléments manipulés par l’algorithme : le tableau, les indices et l’indicateur d’échange." data-help-title="Variables utilisées"><span class="line-no">1</span><span class="line-text algo-text"><span class="algo-keyword">Variables</span> : T, i, L, échange</span></div><div class="line" data-help-role="Cette ligne marque l’entrée dans la procédure de tri à bulles." data-help-title="Début de l’algorithme"><span class="line-no">2</span><span class="line-text algo-text"><span class="algo-keyword">Début</span></span></div><div class="line" data-help-role="On calcule ici le dernier indice à comparer dans le tableau." data-help-title="Dernier indice utile"><span class="line-no">3</span><span class="line-text algo-text indent-1">L <span class="algo-operator">←</span> longueur(T) <span class="algo-operator">-</span> <span class="algo-number">1</span></span></div><div class="line" data-help-role="L’indicateur est placé à vrai pour garantir un premier passage dans le tableau." data-help-title="Activation de la boucle"><span class="line-no">4</span><span class="line-text algo-text indent-1">échange <span class="algo-operator">←</span> vrai</span></div><div class="line" data-help-role="Le tri continue tant qu’au moins un échange a été observé au passage précédent." data-help-title="Répétition tant qu’un échange existe"><span class="line-no">5</span><span class="line-text algo-text indent-1"><span class="algo-keyword">Tant que</span> échange <span class="algo-operator">=</span> vrai <span class="algo-keyword">faire</span></span></div><div class="line" data-help-role="On repart avec faux pour vérifier si le passage courant modifiera encore la liste." data-help-title="Réinitialisation du drapeau"><span class="line-no">6</span><span class="line-text algo-text indent-2">échange <span class="algo-operator">←</span> faux</span></div><div class="line" data-help-role="Cette boucle compare chaque paire d’éléments adjacents encore concernée par le tri." data-help-title="Parcours de la zone non triée"><span class="line-no">7</span><span class="line-text algo-text indent-2">Pour i de 0 à L faire</span></div><div class="line" data-help-role="On teste si les deux éléments adjacents sont dans le mauvais ordre pour un tri croissant." data-help-title="Comparaison de voisins"><span class="line-no">8</span><span class="line-text algo-text indent-3">Si T[i] &gt; T[i + 1] Alors</span></div><div class="line" data-help-role="Cette ligne remet immédiatement les deux voisins dans le bon ordre local." data-help-title="Échange des éléments"><span class="line-no">9</span><span class="line-text algo-text indent-4">échanger T[i] et T[i + 1]</span></div><div class="line" data-help-role="On mémorise qu’un échange a eu lieu pour relancer au moins un autre passage." data-help-title="Signalement d’une modification"><span class="line-no">10</span><span class="line-text algo-text indent-4">échange ← vrai</span></div><div class="line" data-help-role="Cette ligne ferme la condition qui contrôlait l’échange." data-help-title="Fin du test local"><span class="line-no">11</span><span class="line-text algo-text indent-3">Fin Si</span></div><div class="line" data-help-role="Le passage sur toutes les paires adjacentes de la zone utile est terminé." data-help-title="Fin du balayage"><span class="line-no">12</span><span class="line-text algo-text indent-2">Fin Pour</span></div><div class="line" data-help-role="Le plus grand élément est remonté en fin de tableau ; on réduit donc la zone des prochaines comparaisons." data-help-title="Réduction de la zone à traiter"><span class="line-no">13</span><span class="line-text algo-text indent-2">L ← L - 1</span></div><div class="line" data-help-role="La boucle principale s’arrête dès qu’un passage complet ne provoque plus aucun échange." data-help-title="Arrêt du tri"><span class="line-no">14</span><span class="line-text algo-text indent-1">Fin Tant que</span></div><div class="line" data-help-role="Le tri à bulles est terminé ; le tableau est alors rangé dans l’ordre croissant." data-help-title="Fin de la procédure"><span class="line-no">15</span><span class="line-text algo-text">Fin</span></div>
+</div>
+</div>
+</section></section>
+<section class="snippet-embed"><section class="code-window theme-python" data-help-role="Ce bloc montre comment la version Python reprend le principe de comparaison d’éléments adjacents et la répétition des passages." data-help-title="Implémentation Python du tri à bulles">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">tri_bulles.py</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Fichier Python — tri à bulles</div>
+<div class="code-content">
+<div class="line" data-help-role="Cette ligne crée la fonction tri_bulles qui recevra la liste T à réorganiser." data-help-title="Définition de la fonction"><span class="line-no">1</span><span class="line-text"><span class="py-keyword">def</span> <span class="py-function">tri_bulles</span><span class="py-operator">(</span><span class="py-default">T</span><span class="py-operator">):</span></span></div><div class="line" data-help-role="On calcule ici la borne utile du tableau pour le premier passage." data-help-title="Dernier indice de comparaison"><span class="line-no">2</span><span class="line-text indent-1"><span class="py-default">L</span> <span class="py-operator">=</span> <span class="py-builtin">len</span><span class="py-operator">(</span><span class="py-default">T</span><span class="py-operator">)</span> <span class="py-operator">-</span> <span class="py-number">1</span></span></div><div class="line" data-help-role="Le drapeau d’échange démarre à True afin de lancer la boucle while." data-help-title="Initialisation du drapeau"><span class="line-no">3</span><span class="line-text indent-1"><span class="py-default">echange</span> <span class="py-operator">=</span> <span class="py-boolean">True</span></span></div><div class="line" data-help-role="La fonction répète les passages tant qu’un échange a été détecté au tour précédent." data-help-title="Boucle principale du tri"><span class="line-no">4</span><span class="line-text indent-1"><span class="py-keyword">while</span> <span class="py-default">echange</span> <span class="py-operator">==</span> <span class="py-boolean">True</span><span class="py-operator">:</span></span></div><div class="line" data-help-role="Chaque nouveau passage repart de False pour savoir si la liste bouge encore." data-help-title="Remise à zéro du drapeau"><span class="line-no">5</span><span class="line-text indent-2"><span class="py-default">echange</span> <span class="py-operator">=</span> <span class="py-boolean">False</span></span></div><div class="line" data-help-role="Cette boucle visite toutes les positions nécessaires pour comparer T[i] et T[i+1]." data-help-title="Parcours des indices voisins"><span class="line-no">6</span><span class="line-text indent-2"><span class="py-keyword">for</span> <span class="py-default">i</span> <span class="py-keyword">in</span> <span class="py-builtin">range</span><span class="py-operator">(</span><span class="py-number">0</span><span class="py-operator">,</span> <span class="py-default">L</span><span class="py-operator">):</span></span></div><div class="line" data-help-role="Cette condition repère les deux valeurs adjacentes mal classées." data-help-title="Test d’ordre croissant"><span class="line-no">7</span><span class="line-text indent-3"><span class="py-keyword">if</span> <span class="py-default">T</span><span class="py-operator">[</span><span class="py-default">i</span><span class="py-operator">]</span> <span class="py-operator">&gt;</span> <span class="py-default">T</span><span class="py-operator">[</span><span class="py-default">i</span> <span class="py-operator">+</span> <span class="py-number">1</span><span class="py-operator">]</span><span class="py-operator">:</span></span></div><div class="line" data-help-role="Ce commentaire annonce que la ligne suivante va permuter les deux voisins." data-help-title="Commentaire local"><span class="line-no">8</span><span class="line-text indent-4"><span class="py-comment"># échange des éléments</span></span></div><div class="line" data-help-role="L’affectation multiple échange directement les deux éléments adjacents sans variable temporaire." data-help-title="Permutation Python"><span class="line-no">9</span><span class="line-text indent-4"><span class="py-default">T</span><span class="py-operator">[</span><span class="py-default">i</span><span class="py-operator">]</span><span class="py-operator">,</span> <span class="py-default">T</span><span class="py-operator">[</span><span class="py-default">i</span> <span class="py-operator">+</span> <span class="py-number">1</span><span class="py-operator">]</span> <span class="py-operator">=</span> <span class="py-default">T</span><span class="py-operator">[</span><span class="py-default">i</span> <span class="py-operator">+</span> <span class="py-number">1</span><span class="py-operator">]</span><span class="py-operator">,</span> <span class="py-default">T</span><span class="py-operator">[</span><span class="py-default">i</span><span class="py-operator">]</span></span></div><div class="line" data-help-role="On signale qu’un changement a eu lieu pour conserver un nouveau passage dans la boucle while." data-help-title="Confirmation d’un échange"><span class="line-no">10</span><span class="line-text indent-4"><span class="py-default">echange</span> <span class="py-operator">=</span> <span class="py-boolean">True</span></span></div><div class="line" data-help-role="Après chaque passage, le plus grand élément est déjà à la fin ; la borne L peut donc diminuer." data-help-title="Réduction du parcours"><span class="line-no">11</span><span class="line-text indent-2"><span class="py-default">L</span> <span class="py-operator">=</span> <span class="py-default">L</span> <span class="py-operator">-</span> <span class="py-number">1</span></span></div>
+<div class="line" data-help-role="Cette ligne renvoie la liste T après la fin de tous les passages du tri à bulles." data-help-title="Retour de la liste triée"><span class="line-no">12</span><span class="line-text indent-1"><span class="py-keyword">return</span> <span class="py-default">T</span></span></div></div>
+</div>
+</section></section>
+</div>
+<div class="callout spaced-block warning-callout"><strong>Remarque :</strong> dans cette implémentation Python, la liste <strong>T</strong> est modifiée directement pendant les échanges successifs.</div>
+</div>
+</section>
+</div>
+</section>
+<section class="part" id="partie-3">
+<div class="part-header"><h2 class="part-title">Tri par sélection</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Explication</h3>
+<div class="section-body">
+<p>Le tri par sélection améliore le tri à bulles en réduisant le nombre d’échanges nécessaires. Il fonctionne en identifiant le plus petit élément dans la sous-liste encore non triée, puis en l’échangeant avec l’élément placé à la position actuelle du tri.</p>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Algorithme</h3>
+<div class="section-body">
+<div class="callout lesson-callout">
+<p><strong>Entrée :</strong> une liste L de n éléments numériques.</p>
+<p><strong>Sortie :</strong> la liste L triée dans l’ordre croissant.</p>
+</div>
+<ol>
+<li>Pour chaque position i allant de 0 à n - 2, examiner la sous-liste qui commence à i.</li>
+<li>Rechercher l’indice du plus petit élément dans cette sous-liste.</li>
+<li>Si cet indice est différent de i, échanger L[i] avec L[min_index].</li>
+<li>Recommencer jusqu’à ce que toutes les positions utiles aient été traitées.</li>
+</ol>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Démonstration détaillée</h3>
+<div class="section-body"><div class="tri-bulle-compact tri-selection-compact"><div class="page">
+<div class="board">
+<section class="passage-group passage-group-1">
+<div class="passage-head">
+<div class="passage-title">Passage 1</div>
+<div class="passage-algo">
+<p class="passage-algo-label">Traitement algorithmique</p>
+<pre>i = 0
+min_index = 4
+valeur minimale = 11
+échanger 64 et 11</pre>
+</div>
+</div>
+<div class="passage-grid">
+<article class="step passage-1">
+<div class="meta">Passage 1 • Étape 1</div>
+<h2>Position 0 à remplir</h2>
+<p class="rule neutral">Sous-liste étudiée : [64, 25, 12, 22, 11]</p>
+<div class="array">
+<span class="cell compare-left">64</span>
+<span class="cell">25</span>
+<span class="cell">12</span>
+<span class="cell">22</span>
+<span class="cell compare-right">11</span>
+</div>
+<div class="arrow neutral">↓</div>
+<div class="array">
+<span class="cell compare-left">64</span>
+<span class="cell">25</span>
+<span class="cell">12</span>
+<span class="cell">22</span>
+<span class="cell compare-right">11</span>
+</div>
+</article>
+<article class="step passage-1">
+<div class="meta">Passage 1 • Étape 2</div>
+<h2>Recherche du minimum</h2>
+<p class="rule">Le plus petit élément trouvé est 11</p>
+<div class="array">
+<span class="cell">64</span>
+<span class="cell">25</span>
+<span class="cell">12</span>
+<span class="cell">22</span>
+<span class="cell compare-right">11</span>
+</div>
+<div class="arrow">↓</div>
+<div class="array">
+<span class="cell compare-right">11</span>
+<span class="cell">25</span>
+<span class="cell">12</span>
+<span class="cell">22</span>
+<span class="cell compare-left">64</span>
+</div>
+</article>
+<article class="step passage-1">
+<div class="meta">Passage 1 • Résultat</div>
+<h2>Échange effectué</h2>
+<p class="rule success">La position 0 est maintenant correcte</p>
+<div class="array final">
+<span class="cell locked">11</span>
+<span class="cell">25</span>
+<span class="cell">12</span>
+<span class="cell">22</span>
+<span class="cell">64</span>
+</div>
+</article>
+</div>
+</section>
+<section class="passage-group passage-group-2">
+<div class="passage-head">
+<div class="passage-title">Passage 2</div>
+<div class="passage-algo">
+<p class="passage-algo-label">Traitement algorithmique</p>
+<pre>i = 1
+min_index = 2
+valeur minimale = 12
+échanger 25 et 12</pre>
+</div>
+</div>
+<div class="passage-grid">
+<article class="step passage-2">
+<div class="meta">Passage 2 • Étape 1</div>
+<h2>Position 1 à remplir</h2>
+<p class="rule neutral">Sous-liste étudiée : [25, 12, 22, 64]</p>
+<div class="array">
+<span class="cell locked">11</span>
+<span class="cell compare-left">25</span>
+<span class="cell compare-right">12</span>
+<span class="cell">22</span>
+<span class="cell">64</span>
+</div>
+</article>
+<article class="step passage-2">
+<div class="meta">Passage 2 • Étape 2</div>
+<h2>Minimum repéré</h2>
+<p class="rule">12 devient la meilleure valeur</p>
+<div class="array">
+<span class="cell locked">11</span>
+<span class="cell">25</span>
+<span class="cell compare-right">12</span>
+<span class="cell">22</span>
+<span class="cell">64</span>
+</div>
+<div class="arrow">↓</div>
+<div class="array">
+<span class="cell locked">11</span>
+<span class="cell compare-right">12</span>
+<span class="cell compare-left">25</span>
+<span class="cell">22</span>
+<span class="cell">64</span>
+</div>
+</article>
+<article class="step passage-2">
+<div class="meta">Passage 2 • Résultat</div>
+<h2>Échange effectué</h2>
+<p class="rule success">Les deux premières positions sont triées</p>
+<div class="array final">
+<span class="cell locked">11</span>
+<span class="cell locked">12</span>
+<span class="cell">25</span>
+<span class="cell">22</span>
+<span class="cell">64</span>
+</div>
+</article>
+</div>
+</section>
+<section class="passage-group passage-group-3">
+<div class="passage-head">
+<div class="passage-title">Passage 3</div>
+<div class="passage-algo">
+<p class="passage-algo-label">Traitement algorithmique</p>
+<pre>i = 2
+min_index = 3
+valeur minimale = 22
+échanger 25 et 22</pre>
+</div>
+</div>
+<div class="passage-grid">
+<article class="step passage-3">
+<div class="meta">Passage 3 • Étape 1</div>
+<h2>Position 2 à remplir</h2>
+<p class="rule neutral">Sous-liste étudiée : [25, 22, 64]</p>
+<div class="array">
+<span class="cell locked">11</span>
+<span class="cell locked">12</span>
+<span class="cell compare-left">25</span>
+<span class="cell compare-right">22</span>
+<span class="cell">64</span>
+</div>
+</article>
+<article class="step passage-3">
+<div class="meta">Passage 3 • Étape 2</div>
+<h2>Minimum repéré</h2>
+<p class="rule">22 est plus petit que 25</p>
+<div class="array">
+<span class="cell locked">11</span>
+<span class="cell locked">12</span>
+<span class="cell">25</span>
+<span class="cell compare-right">22</span>
+<span class="cell">64</span>
+</div>
+<div class="arrow">↓</div>
+<div class="array">
+<span class="cell locked">11</span>
+<span class="cell locked">12</span>
+<span class="cell compare-right">22</span>
+<span class="cell compare-left">25</span>
+<span class="cell">64</span>
+</div>
+</article>
+<article class="step passage-3">
+<div class="meta">Passage 3 • Résultat</div>
+<h2>Échange effectué</h2>
+<p class="rule success">Trois positions sont maintenant correctes</p>
+<div class="array final">
+<span class="cell locked">11</span>
+<span class="cell locked">12</span>
+<span class="cell locked">22</span>
+<span class="cell">25</span>
+<span class="cell">64</span>
+</div>
+</article>
+</div>
+</section>
+<section class="passage-group passage-group-4">
+<div class="passage-head">
+<div class="passage-title">Passage 4</div>
+<div class="passage-algo">
+<p class="passage-algo-label">Traitement algorithmique</p>
+<pre>i = 3
+min_index = 3
+valeur minimale = 25
+aucun échange nécessaire</pre>
+</div>
+</div>
+<div class="passage-grid">
+<article class="step passage-4 final-step">
+<div class="meta">Passage 4 • Étape 1</div>
+<h2>Dernière vérification utile</h2>
+<p class="rule success">25 est déjà à la bonne place</p>
+<div class="array final">
+<span class="cell locked">11</span>
+<span class="cell locked">12</span>
+<span class="cell locked">22</span>
+<span class="cell locked">25</span>
+<span class="cell locked">64</span>
+</div>
+</article>
+</div>
+</section>
+</div></div></div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Écriture du pseudocode et implémentation en Python</h3>
+<div class="section-body">
+<div class="duo-grid">
+<section class="algorithm-embed"><section class="code-window theme-algorithm" data-help-role="Ce bloc présente à la fois la fonction auxiliaire de recherche du minimum et la boucle principale du tri par sélection." data-help-title="Pseudo-code du tri par sélection">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">selection_sort.algo</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Pseudo-code — tri par sélection</div>
+<div class="code-content algorithm-content">
+<div class="line" data-help-role="Cette première partie recherche l’indice du plus petit élément dans la sous-liste courante." data-help-title="Fonction auxiliaire"><span class="line-no">1</span><span class="line-text algo-text">Fonction trouver_min_index(t, debut, fin)</span></div><div class="line" data-help-role="Le minimum est d’abord supposé être au début de la sous-liste examinée." data-help-title="Minimum provisoire"><span class="line-no">2</span><span class="line-text algo-text indent-1">min_index ← debut</span></div><div class="line" data-help-role="On compare ensuite tous les éléments restants au minimum provisoire." data-help-title="Parcours du reste de la sous-liste"><span class="line-no">3</span><span class="line-text algo-text indent-1">Pour j de debut + 1 à fin faire</span></div><div class="line" data-help-role="Si l’élément courant est plus petit, son indice remplace le minimum précédent." data-help-title="Recherche d’un plus petit élément"><span class="line-no">4</span><span class="line-text algo-text indent-2">Si t[j] &lt; t[min_index] Alors</span></div><div class="line" data-help-role="Le nouvel indice minimum est mémorisé pour la suite du parcours." data-help-title="Mise à jour du minimum"><span class="line-no">5</span><span class="line-text algo-text indent-3">min_index ← j</span></div><div class="line" data-help-role="Cette ligne ferme la comparaison qui mettait éventuellement à jour min_index." data-help-title="Fin du test local"><span class="line-no">6</span><span class="line-text algo-text indent-2">Fin Si</span></div><div class="line" data-help-role="La sous-liste a été entièrement parcourue." data-help-title="Fin de la recherche"><span class="line-no">7</span><span class="line-text algo-text indent-1">Fin Pour</span></div><div class="line" data-help-role="La fonction renvoie l’indice du plus petit élément trouvé." data-help-title="Retour de la fonction"><span class="line-no">8</span><span class="line-text algo-text indent-1">Retourner min_index</span></div><div class="line" data-help-role="On entre maintenant dans l’algorithme principal du tri par sélection." data-help-title="Début du tri principal"><span class="line-no">9</span><span class="line-text algo-text">Début</span></div><div class="line" data-help-role="Cette ligne récupère le nombre total d’éléments à trier." data-help-title="Longueur du tableau"><span class="line-no">10</span><span class="line-text algo-text indent-1">n ← longueur(t)</span></div><div class="line" data-help-role="Chaque tour fixe la bonne valeur à la position i dans la partie gauche du tableau." data-help-title="Choix de la position à remplir"><span class="line-no">11</span><span class="line-text algo-text indent-1">Pour i de 0 à n - 2 faire</span></div><div class="line" data-help-role="On cherche le plus petit élément dans la portion du tableau qui n’est pas encore triée." data-help-title="Recherche du minimum restant"><span class="line-no">12</span><span class="line-text algo-text indent-2">min_index ← trouver_min_index(t, i, n - 1)</span></div><div class="line" data-help-role="On échange seulement si le plus petit élément trouvé n’est pas déjà à la bonne place." data-help-title="Vérification avant échange"><span class="line-no">13</span><span class="line-text algo-text indent-2">Si min_index ≠ i Alors</span></div><div class="line" data-help-role="Cette ligne place le plus petit élément disponible à la position i." data-help-title="Permutation ciblée"><span class="line-no">14</span><span class="line-text algo-text indent-3">échanger t[i] et t[min_index]</span></div><div class="line" data-help-role="La structure conditionnelle du tour courant est terminée." data-help-title="Fin de l’échange conditionnel"><span class="line-no">15</span><span class="line-text algo-text indent-2">Fin Si</span></div><div class="line" data-help-role="Quand toutes les positions utiles ont été traitées, la liste est triée." data-help-title="Fin du tri"><span class="line-no">16</span><span class="line-text algo-text indent-1">Fin Pour</span></div><div class="line" data-help-role="Le tri par sélection est achevé." data-help-title="Fin de la procédure"><span class="line-no">17</span><span class="line-text algo-text">Fin</span></div>
+</div>
+</div>
+</section></section>
+<section class="snippet-embed"><section class="code-window theme-python" data-help-role="Ce bloc montre la version Python avec la fonction trouver_min_index puis la fonction principale selection_sort." data-help-title="Implémentation Python du tri par sélection">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">selection_sort.py</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Fichier Python — tri par sélection</div>
+<div class="code-content">
+<div class="line" data-help-role="Cette fonction Python cherche l’indice du plus petit élément entre debut et fin." data-help-title="Fonction auxiliaire"><span class="line-no">1</span><span class="line-text"><span class="py-keyword">def</span> <span class="py-function">trouver_min_index</span><span class="py-operator">(</span><span class="py-default">t</span><span class="py-operator">,</span> <span class="py-default">debut</span><span class="py-operator">,</span> <span class="py-default">fin</span><span class="py-operator">):</span></span></div><div class="line" data-help-role="Le minimum provisoire commence au premier indice de la zone étudiée." data-help-title="Initialisation du minimum"><span class="line-no">2</span><span class="line-text indent-1"><span class="py-default">min_index</span> <span class="py-operator">=</span> <span class="py-default">debut</span></span></div><div class="line" data-help-role="On examine tous les indices situés après debut jusqu’à fin inclus." data-help-title="Parcours de la sous-liste"><span class="line-no">3</span><span class="line-text indent-1"><span class="py-keyword">for</span> <span class="py-default">j</span> <span class="py-keyword">in</span> <span class="py-builtin">range</span><span class="py-operator">(</span><span class="py-default">debut</span> <span class="py-operator">+</span> <span class="py-number">1</span><span class="py-operator">,</span> <span class="py-default">fin</span> <span class="py-operator">+</span> <span class="py-number">1</span><span class="py-operator">):</span></span></div><div class="line" data-help-role="On vérifie si l’élément courant est plus petit que le meilleur minimum trouvé jusque-là." data-help-title="Comparaison au minimum courant"><span class="line-no">4</span><span class="line-text indent-2"><span class="py-keyword">if</span> <span class="py-default">t</span><span class="py-operator">[</span><span class="py-default">j</span><span class="py-operator">]</span> <span class="py-operator">&lt;</span> <span class="py-default">t</span><span class="py-operator">[</span><span class="py-default">min_index</span><span class="py-operator">]</span><span class="py-operator">:</span></span></div><div class="line" data-help-role="Si oui, l’indice j devient la nouvelle référence du plus petit élément." data-help-title="Mise à jour de l’indice minimum"><span class="line-no">5</span><span class="line-text indent-3"><span class="py-default">min_index</span> <span class="py-operator">=</span> <span class="py-default">j</span></span></div><div class="line" data-help-role="La fonction renvoie l’indice qui sera utilisé dans l’algorithme principal." data-help-title="Retour de la fonction auxiliaire"><span class="line-no">6</span><span class="line-text indent-1"><span class="py-keyword">return</span> <span class="py-default">min_index</span></span></div><div class="line" data-help-role="Cette seconde fonction applique la stratégie complète du tri par sélection." data-help-title="Fonction principale de tri"><span class="line-no">7</span><span class="line-text"><span class="py-keyword">def</span> <span class="py-function">selection_sort</span><span class="py-operator">(</span><span class="py-default">t</span><span class="py-operator">):</span></span></div><div class="line" data-help-role="On mémorise la longueur de la liste pour piloter la boucle principale." data-help-title="Taille de la liste"><span class="line-no">8</span><span class="line-text indent-1"><span class="py-default">n</span> <span class="py-operator">=</span> <span class="py-builtin">len</span><span class="py-operator">(</span><span class="py-default">t</span><span class="py-operator">)</span></span></div><div class="line" data-help-role="Chaque passage choisit la bonne valeur pour la position i." data-help-title="Boucle sur les positions"><span class="line-no">9</span><span class="line-text indent-1"><span class="py-keyword">for</span> <span class="py-default">i</span> <span class="py-keyword">in</span> <span class="py-builtin">range</span><span class="py-operator">(</span><span class="py-default">n</span> <span class="py-operator">-</span> <span class="py-number">1</span><span class="py-operator">):</span></span></div><div class="line" data-help-role="On récupère ici l’indice du plus petit élément restant dans la partie non triée." data-help-title="Appel de la fonction auxiliaire"><span class="line-no">10</span><span class="line-text indent-2"><span class="py-default">min_index</span> <span class="py-operator">=</span> <span class="py-function">trouver_min_index</span><span class="py-operator">(</span><span class="py-default">t</span><span class="py-operator">,</span> <span class="py-default">i</span><span class="py-operator">,</span> <span class="py-default">n</span> <span class="py-operator">-</span> <span class="py-number">1</span><span class="py-operator">)</span></span></div><div class="line" data-help-role="L’échange est inutile si le minimum est déjà à la position attendue." data-help-title="Vérification avant permutation"><span class="line-no">11</span><span class="line-text indent-2"><span class="py-keyword">if</span> <span class="py-default">min_index</span> <span class="py-operator">!=</span> <span class="py-default">i</span><span class="py-operator">:</span></span></div><div class="line" data-help-role="Cette affectation multiple place le plus petit élément de la zone restante à la bonne position." data-help-title="Permutation du minimum"><span class="line-no">12</span><span class="line-text indent-3"><span class="py-default">t</span><span class="py-operator">[</span><span class="py-default">i</span><span class="py-operator">]</span><span class="py-operator">,</span> <span class="py-default">t</span><span class="py-operator">[</span><span class="py-default">min_index</span><span class="py-operator">]</span> <span class="py-operator">=</span> <span class="py-default">t</span><span class="py-operator">[</span><span class="py-default">min_index</span><span class="py-operator">]</span><span class="py-operator">,</span> <span class="py-default">t</span><span class="py-operator">[</span><span class="py-default">i</span><span class="py-operator">]</span></span></div><div class="line" data-help-role="La fonction renvoie la liste après tous les échanges nécessaires." data-help-title="Retour de la liste triée"><span class="line-no">13</span><span class="line-text indent-1"><span class="py-keyword">return</span> <span class="py-default">t</span></span></div>
+</div>
+</div>
+</section></section>
+</div>
+</div>
+</section>
+</div>
+</section>
+<section class="part" id="partie-4">
+<div class="part-header"><h2 class="part-title">Tri par insertion</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Explication</h3>
+<div class="section-body">
+<p>Le tri par insertion est particulièrement efficace pour les listes partiellement triées. L’algorithme construit progressivement une portion ordonnée, un élément à la fois, en prenant chaque nouvelle valeur puis en l’insérant à la bonne position.</p>
+<div class="callout spaced-block lesson-callout"><strong>Idée clé :</strong> on déplace vers la droite uniquement les valeurs plus grandes que l’élément à insérer.</div>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Algorithme</h3>
+<div class="section-body">
+<div class="callout lesson-callout">
+<p><strong>Entrée :</strong> une liste L de n éléments numériques.</p>
+<p><strong>Sortie :</strong> la liste L triée dans l’ordre croissant.</p>
+</div>
+<ol>
+<li>Parcourir la liste à partir de l’indice 1.</li>
+<li>Conserver l’élément courant dans une variable de travail.</li>
+<li>Déplacer vers la droite tous les éléments plus grands que cette valeur.</li>
+<li>Insérer la valeur sauvegardée à la première position correcte rencontrée.</li>
+</ol>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Démonstration détaillée</h3>
+<div class="section-body"><div class="tri-bulle-compact tri-insertion-compact"><div class="page">
+<div class="board">
+<section class="passage-group passage-group-1">
+<div class="passage-head">
+<div class="passage-title">Passage 1</div>
+<div class="passage-algo">
+<p class="passage-algo-label">Traitement algorithmique</p>
+<pre>i = 1
+clé = 2
+décaler 7 vers la droite
+insérer 2 en position 0</pre>
+</div>
+</div>
+<div class="passage-grid">
+<article class="step passage-1">
+<div class="meta">Passage 1 • Étape 1</div>
+<h2>Clé choisie : 2</h2>
+<p class="rule neutral">Partie triée avant insertion : [7]</p>
+<div class="array">
+<span class="cell compare-left">7</span>
+<span class="cell compare-right">2</span>
+<span class="cell">8</span>
+<span class="cell">5</span>
+<span class="cell">4</span>
+</div>
+</article>
+<article class="step passage-1">
+<div class="meta">Passage 1 • Étape 2</div>
+<h2>Décalage</h2>
+<p class="rule">7 est plus grand que 2, donc il avance d’une case</p>
+<div class="array">
+<span class="cell sorted-soft">7</span>
+<span class="cell compare-right">7</span>
+<span class="cell">8</span>
+<span class="cell">5</span>
+<span class="cell">4</span>
+</div>
+<div class="arrow">↓</div>
+<div class="array">
+<span class="cell locked">2</span>
+<span class="cell locked">7</span>
+<span class="cell">8</span>
+<span class="cell">5</span>
+<span class="cell">4</span>
+</div>
+</article>
+</div>
+</section>
+<section class="passage-group passage-group-2">
+<div class="passage-head">
+<div class="passage-title">Passage 2</div>
+<div class="passage-algo">
+<p class="passage-algo-label">Traitement algorithmique</p>
+<pre>i = 2
+clé = 8
+aucun décalage
+8 reste en position 2</pre>
+</div>
+</div>
+<div class="passage-grid">
+<article class="step passage-2">
+<div class="meta">Passage 2 • Étape 1</div>
+<h2>Clé choisie : 8</h2>
+<p class="rule neutral">La partie triée est déjà [2, 7]</p>
+<div class="array">
+<span class="cell locked">2</span>
+<span class="cell locked">7</span>
+<span class="cell compare-right">8</span>
+<span class="cell">5</span>
+<span class="cell">4</span>
+</div>
+</article>
+<article class="step passage-2">
+<div class="meta">Passage 2 • Résultat</div>
+<h2>Aucun déplacement</h2>
+<p class="rule success">Comme 8 est plus grand que 7, il reste à sa place</p>
+<div class="array final">
+<span class="cell locked">2</span>
+<span class="cell locked">7</span>
+<span class="cell locked">8</span>
+<span class="cell">5</span>
+<span class="cell">4</span>
+</div>
+</article>
+</div>
+</section>
+<section class="passage-group passage-group-3">
+<div class="passage-head">
+<div class="passage-title">Passage 3</div>
+<div class="passage-algo">
+<p class="passage-algo-label">Traitement algorithmique</p>
+<pre>i = 3
+clé = 5
+décaler 8 puis 7
+insérer 5 en position 1</pre>
+</div>
+</div>
+<div class="passage-grid">
+<article class="step passage-3">
+<div class="meta">Passage 3 • Étape 1</div>
+<h2>Clé choisie : 5</h2>
+<p class="rule neutral">Partie triée avant insertion : [2, 7, 8]</p>
+<div class="array">
+<span class="cell locked">2</span>
+<span class="cell compare-left">7</span>
+<span class="cell sorted-soft">8</span>
+<span class="cell compare-right">5</span>
+<span class="cell">4</span>
+</div>
+</article>
+<article class="step passage-3">
+<div class="meta">Passage 3 • Étape 2</div>
+<h2>Décalages successifs</h2>
+<p class="rule">8 puis 7 se déplacent vers la droite</p>
+<div class="array">
+<span class="cell locked">2</span>
+<span class="cell sorted-soft">7</span>
+<span class="cell sorted-soft">8</span>
+<span class="cell compare-right">8</span>
+<span class="cell">4</span>
+</div>
+<div class="arrow">↓</div>
+<div class="array">
+<span class="cell locked">2</span>
+<span class="cell compare-right">5</span>
+<span class="cell locked">7</span>
+<span class="cell locked">8</span>
+<span class="cell">4</span>
+</div>
+</article>
+</div>
+</section>
+<section class="passage-group passage-group-4">
+<div class="passage-head">
+<div class="passage-title">Passage 4</div>
+<div class="passage-algo">
+<p class="passage-algo-label">Traitement algorithmique</p>
+<pre>i = 4
+clé = 4
+décaler 8, 7 puis 5
+insérer 4 en position 1</pre>
+</div>
+</div>
+<div class="passage-grid">
+<article class="step passage-4">
+<div class="meta">Passage 4 • Étape 1</div>
+<h2>Clé choisie : 4</h2>
+<p class="rule neutral">Partie triée avant insertion : [2, 5, 7, 8]</p>
+<div class="array">
+<span class="cell locked">2</span>
+<span class="cell">5</span>
+<span class="cell">7</span>
+<span class="cell compare-left">8</span>
+<span class="cell compare-right">4</span>
+</div>
+</article>
+<article class="step passage-4 final-step">
+<div class="meta">Passage 4 • Résultat</div>
+<h2>Insertion terminée</h2>
+<p class="rule success">La liste complète devient triée</p>
+<div class="array final">
+<span class="cell locked">2</span>
+<span class="cell locked">4</span>
+<span class="cell locked">5</span>
+<span class="cell locked">7</span>
+<span class="cell locked">8</span>
+</div>
+</article>
+</div>
+</section>
+</div></div></div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Écriture du pseudocode et implémentation en Python</h3>
+<div class="section-body">
+<div class="duo-grid">
+<section class="algorithm-embed"><section class="code-window theme-algorithm" data-help-role="Ce bloc détaille la logique du tri par insertion : conserver la clé, décaler les éléments plus grands et insérer la valeur au bon endroit." data-help-title="Pseudo-code du tri par insertion">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">tri_insertion.algo</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Pseudo-code — tri par insertion</div>
+<div class="code-content algorithm-content">
+<div class="line" data-help-role="Cette ligne présente les éléments manipulés : la liste, les indices et la valeur à insérer." data-help-title="Variables du tri par insertion"><span class="line-no">1</span><span class="line-text algo-text">Variables : t, n, i, j, cle</span></div><div class="line" data-help-role="L’algorithme de tri par insertion commence ici." data-help-title="Début de la procédure"><span class="line-no">2</span><span class="line-text algo-text">Début</span></div><div class="line" data-help-role="On récupère la longueur totale du tableau à trier." data-help-title="Taille du tableau"><span class="line-no">3</span><span class="line-text algo-text indent-1">n ← longueur(t)</span></div><div class="line" data-help-role="On part du deuxième élément car le premier est déjà considéré comme une portion triée." data-help-title="Choix de l’élément courant"><span class="line-no">4</span><span class="line-text algo-text indent-1">Pour i de 1 à n - 1 faire</span></div><div class="line" data-help-role="Cette ligne conserve l’élément courant avant de décaler d’autres valeurs." data-help-title="Sauvegarde de la valeur à insérer"><span class="line-no">5</span><span class="line-text algo-text indent-2">cle ← t[i]</span></div><div class="line" data-help-role="On commence à comparer juste à gauche de l’élément à insérer." data-help-title="Position de comparaison"><span class="line-no">6</span><span class="line-text algo-text indent-2">j ← i - 1</span></div><div class="line" data-help-role="On remonte vers la gauche tant que les éléments rencontrés sont plus grands que la clé." data-help-title="Recherche de la bonne place"><span class="line-no">7</span><span class="line-text algo-text indent-2">Tant que j ≥ 0 et t[j] &gt; cle faire</span></div><div class="line" data-help-role="L’élément trop grand est déplacé d’une case pour libérer une place." data-help-title="Décalage vers la droite"><span class="line-no">8</span><span class="line-text algo-text indent-3">t[j + 1] ← t[j]</span></div><div class="line" data-help-role="On poursuit la recherche vers la gauche dans la partie déjà triée." data-help-title="Déplacement du curseur"><span class="line-no">9</span><span class="line-text algo-text indent-3">j ← j - 1</span></div><div class="line" data-help-role="La boucle s’arrête lorsque la bonne position d’insertion a été trouvée." data-help-title="Fin du décalage"><span class="line-no">10</span><span class="line-text algo-text indent-2">Fin Tant Que</span></div><div class="line" data-help-role="La clé est insérée exactement à l’endroit où l’ordre croissant est respecté." data-help-title="Insertion finale"><span class="line-no">11</span><span class="line-text algo-text indent-2">t[j + 1] ← cle</span></div><div class="line" data-help-role="Toutes les valeurs ont été repositionnées une à une." data-help-title="Fin des insertions successives"><span class="line-no">12</span><span class="line-text algo-text indent-1">Fin Pour</span></div><div class="line" data-help-role="Le tableau complet est maintenant trié." data-help-title="Fin du tri par insertion"><span class="line-no">13</span><span class="line-text algo-text">Fin</span></div>
+</div>
+</div>
+</section></section>
+<section class="snippet-embed"><section class="code-window theme-python" data-help-role="Ce bloc montre la traduction Python du tri par insertion telle qu’elle est étudiée dans la leçon." data-help-title="Implémentation Python du tri par insertion">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">tri_insertion.py</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Fichier Python — tri par insertion</div>
+<div class="code-content">
+<div class="line" data-help-role="Cette fonction applique le tri par insertion sur la liste L." data-help-title="Fonction principale"><span class="line-no">1</span><span class="line-text"><span class="py-keyword">def</span> <span class="py-function">tri_insertion</span><span class="py-operator">(</span><span class="py-default">L</span><span class="py-operator">):</span></span></div><div class="line" data-help-role="On calcule le nombre d’éléments afin de parcourir les positions utiles." data-help-title="Longueur de la liste"><span class="line-no">2</span><span class="line-text indent-1"><span class="py-default">n</span> <span class="py-operator">=</span> <span class="py-builtin">len</span><span class="py-operator">(</span><span class="py-default">L</span><span class="py-operator">)</span></span></div><div class="line" data-help-role="Chaque valeur à partir de l’indice 1 est insérée dans la partie déjà ordonnée située à gauche." data-help-title="Parcours de la zone à insérer"><span class="line-no">3</span><span class="line-text indent-1"><span class="py-keyword">for</span> <span class="py-default">i</span> <span class="py-keyword">in</span> <span class="py-builtin">range</span><span class="py-operator">(</span><span class="py-number">1</span><span class="py-operator">,</span> <span class="py-default">n</span><span class="py-operator">):</span></span></div><div class="line" data-help-role="La variable aux conserve la valeur courante pendant que d’autres éléments seront décalés." data-help-title="Sauvegarde de la clé"><span class="line-no">4</span><span class="line-text indent-2"><span class="py-default">aux</span> <span class="py-operator">=</span> <span class="py-default">L</span><span class="py-operator">[</span><span class="py-default">i</span><span class="py-operator">]</span></span></div><div class="line" data-help-role="Le curseur j commence à la position de la valeur à insérer." data-help-title="Position de départ"><span class="line-no">5</span><span class="line-text indent-2"><span class="py-default">j</span> <span class="py-operator">=</span> <span class="py-default">i</span></span></div><div class="line" data-help-role="La boucle remonte vers la gauche tant que la valeur précédente est trop grande pour rester devant aux." data-help-title="Recherche de l’emplacement correct"><span class="line-no">6</span><span class="line-text indent-2"><span class="py-keyword">while</span> <span class="py-default">j</span> <span class="py-operator">&gt;</span> <span class="py-number">0</span> <span class="py-keyword">and</span> <span class="py-default">L</span><span class="py-operator">[</span><span class="py-default">j</span><span class="py-operator">-</span><span class="py-number">1</span><span class="py-operator">]</span> <span class="py-operator">&gt;</span> <span class="py-default">aux</span><span class="py-operator">:</span></span></div><div class="line" data-help-role="La valeur trop grande est déplacée d’une case vers la droite pour créer de la place." data-help-title="Décalage d’un élément"><span class="line-no">7</span><span class="line-text indent-3"><span class="py-default">L</span><span class="py-operator">[</span><span class="py-default">j</span><span class="py-operator">]</span> <span class="py-operator">=</span> <span class="py-default">L</span><span class="py-operator">[</span><span class="py-default">j</span><span class="py-operator">-</span><span class="py-number">1</span><span class="py-operator">]</span></span></div><div class="line" data-help-role="On continue l’exploration vers la gauche après chaque décalage." data-help-title="Déplacement du curseur"><span class="line-no">8</span><span class="line-text indent-3"><span class="py-default">j</span> <span class="py-operator">-=</span> <span class="py-number">1</span></span></div><div class="line" data-help-role="Quand la bonne place est trouvée, la valeur sauvegardée est replacée dans le tableau." data-help-title="Insertion de la valeur"><span class="line-no">9</span><span class="line-text indent-2"><span class="py-default">L</span><span class="py-operator">[</span><span class="py-default">j</span><span class="py-operator">]</span> <span class="py-operator">=</span> <span class="py-default">aux</span></span></div><div class="line" data-help-role="La fonction renvoie la liste après toutes les insertions successives." data-help-title="Retour de la liste triée"><span class="line-no">10</span><span class="line-text indent-1"><span class="py-keyword">return</span> <span class="py-default">L</span></span></div>
+</div>
+</div>
+</section></section>
+</div>
+</div>
+</section>
+</div>
+</section>
+<section class="part" id="partie-5">
+<div class="part-header"><h2 class="part-title">Autres méthodes de tri : au-delà des classiques</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Pourquoi regarder plus loin ?</h3>
+<div class="section-body">
+<p>Après le tri à bulles, le tri par sélection et le tri par insertion, il est important de noter que le monde des algorithmes de tri est vaste. D’autres approches comme le tri rapide et le tri par fusion peuvent offrir de meilleures performances selon la taille et la nature des données.</p>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Tri rapide (Quick Sort)</h3>
+<div class="section-body">
+<p>Le cours présente le tri rapide comme une méthode qui s’appuie sur un <strong>pivot</strong>. Chaque élément “devine” s’il doit aller à gauche ou à droite de ce pivot.</p>
+<ul>
+<li><strong>Choisir un pivot :</strong> on sélectionne un élément de la liste.</li>
+<li><strong>Diviser la liste :</strong> les valeurs plus petites vont à gauche et les plus grandes à droite.</li>
+<li><strong>Répéter :</strong> on applique la même idée aux sous-listes obtenues.</li>
+<li><strong>Fin naturelle :</strong> quand une sous-liste ne contient plus qu’un élément, elle est déjà triée.</li>
+</ul>
+<div class="callout spaced-block lesson-callout"><strong>Démonstration détaillée :</strong> exemple avec la liste <strong>[7, 2, 8, 5, 4]</strong>.</div>
+<div class="tri-bulle-compact tri-quick-compact"><div class="page"><div class="board">
+<section class="passage-group passage-group-1">
+<div class="passage-head">
+<div class="passage-title">Passage 1</div>
+<div class="passage-algo"><p class="passage-algo-label">Traitement algorithmique</p><pre>pivot = 5
+plus petits = [2, 4]
+plus grands = [7, 8]</pre></div>
+</div>
+<div class="passage-grid">
+<article class="step passage-1"><div class="meta">Passage 1 • Partition</div><h2>Choix du pivot</h2><p class="rule neutral">On choisit 5 comme pivot</p><div class="array"><span class="cell">7</span><span class="cell">2</span><span class="cell">8</span><span class="cell compare-right">5</span><span class="cell">4</span></div></article>
+<article class="step passage-1"><div class="meta">Passage 1 • Résultat</div><h2>Répartition autour du pivot</h2><p class="rule">Les petites valeurs vont à gauche, les grandes à droite</p><div class="array"><span class="cell compare-left">2</span><span class="cell compare-left">4</span><span class="cell compare-right">5</span><span class="cell sorted-soft">7</span><span class="cell sorted-soft">8</span></div></article>
+</div>
+</section>
+<section class="passage-group passage-group-2">
+<div class="passage-head"><div class="passage-title">Passage 2</div><div class="passage-algo"><p class="passage-algo-label">Traitement algorithmique</p><pre>sous-liste gauche = [2, 4]
+pivot = 4
+[2] + [4]</pre></div></div>
+<div class="passage-grid">
+<article class="step passage-2"><div class="meta">Passage 2 • Sous-liste gauche</div><h2>Tri de [2, 4]</h2><p class="rule success">Cette sous-liste est déjà ordonnée après le pivot 4</p><div class="array"><span class="cell locked">2</span><span class="cell locked">4</span></div></article>
+</div>
+</section>
+<section class="passage-group passage-group-3">
+<div class="passage-head"><div class="passage-title">Passage 3</div><div class="passage-algo"><p class="passage-algo-label">Traitement algorithmique</p><pre>sous-liste droite = [7, 8]
+pivot = 8
+[7] + [8]</pre></div></div>
+<div class="passage-grid">
+<article class="step passage-3"><div class="meta">Passage 3 • Sous-liste droite</div><h2>Tri de [7, 8]</h2><p class="rule success">Cette sous-liste reste elle aussi ordonnée</p><div class="array"><span class="cell locked">7</span><span class="cell locked">8</span></div></article>
+</div>
+</section>
+<section class="passage-group passage-group-4">
+<div class="passage-head"><div class="passage-title">Passage 4</div><div class="passage-algo"><p class="passage-algo-label">Traitement algorithmique</p><pre>résultat = tri(gauche)
++ pivot
++ tri(droite)</pre></div></div>
+<div class="passage-grid">
+<article class="step passage-4 final-step"><div class="meta">Passage 4 • Résultat final</div><h2>Liste reconstituée</h2><p class="rule success">Le tri rapide produit la liste triée complète</p><div class="array final"><span class="cell locked">2</span><span class="cell locked">4</span><span class="cell locked">5</span><span class="cell locked">7</span><span class="cell locked">8</span></div></article>
+</div>
+</section>
+</div></div></div>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Tri par fusion (Merge Sort)</h3>
+<div class="section-body">
+<p>Le tri par fusion trie une liste en la divisant en morceaux plus petits, en triant chaque morceau, puis en les fusionnant dans le bon ordre.</p>
+<ul>
+<li><strong>Diviser la liste :</strong> couper la liste en deux moitiés jusqu’à obtenir des morceaux très petits.</li>
+<li><strong>Trier chaque morceau :</strong> un morceau réduit à un seul élément est déjà trié.</li>
+<li><strong>Fusionner :</strong> combiner deux morceaux triés en respectant l’ordre croissant.</li>
+<li><strong>Répéter :</strong> continuer jusqu’à reconstituer une seule liste entièrement triée.</li>
+</ul>
+<div class="callout spaced-block lesson-callout"><strong>Démonstration détaillée :</strong> exemple avec la liste <strong>[7, 2, 8, 5, 4]</strong>.</div>
+<div class="tri-bulle-compact tri-merge-compact"><div class="page"><div class="board">
+<section class="passage-group passage-group-1">
+<div class="passage-head"><div class="passage-title">Passage 1</div><div class="passage-algo"><p class="passage-algo-label">Traitement algorithmique</p><pre>diviser [7, 2, 8, 5, 4]
+en [7, 2] et [8, 5, 4]</pre></div></div>
+<div class="passage-grid">
+<article class="step passage-1"><div class="meta">Passage 1 • Découpage</div><h2>Première division</h2><p class="rule neutral">On partage la liste en deux morceaux</p><div class="array"><span class="cell compare-left">7</span><span class="cell compare-left">2</span><span class="cell compare-right">8</span><span class="cell compare-right">5</span><span class="cell compare-right">4</span></div></article>
+</div></section>
+<section class="passage-group passage-group-2">
+<div class="passage-head"><div class="passage-title">Passage 2</div><div class="passage-algo"><p class="passage-algo-label">Traitement algorithmique</p><pre>[7, 2] -> [7] et [2]
+[8, 5, 4] -> [8] et [5, 4]</pre></div></div>
+<div class="passage-grid">
+<article class="step passage-2"><div class="meta">Passage 2 • Sous-listes</div><h2>Morceaux plus petits</h2><p class="rule neutral">On continue jusqu’à obtenir des listes très courtes</p><div class="array"><span class="cell">7</span><span class="cell">2</span></div><div class="arrow neutral">↓</div><div class="array"><span class="cell">8</span><span class="cell">5</span><span class="cell">4</span></div></article>
+</div></section>
+<section class="passage-group passage-group-3">
+<div class="passage-head"><div class="passage-title">Passage 3</div><div class="passage-algo"><p class="passage-algo-label">Traitement algorithmique</p><pre>fusionner [7] et [2] -> [2, 7]
+fusionner [5] et [4] -> [4, 5]
+puis [8] avec [4, 5] -> [4, 5, 8]</pre></div></div>
+<div class="passage-grid">
+<article class="step passage-3"><div class="meta">Passage 3 • Fusions intermédiaires</div><h2>Fusion de petits morceaux</h2><p class="rule">Chaque fusion respecte l’ordre croissant</p><div class="array"><span class="cell locked">2</span><span class="cell locked">7</span></div><div class="arrow">↓</div><div class="array"><span class="cell locked">4</span><span class="cell locked">5</span><span class="cell locked">8</span></div></article>
+</div></section>
+<section class="passage-group passage-group-4">
+<div class="passage-head"><div class="passage-title">Passage 4</div><div class="passage-algo"><p class="passage-algo-label">Traitement algorithmique</p><pre>fusion finale
+[2, 7] avec [4, 5, 8]
+-> [2, 4, 5, 7, 8]</pre></div></div>
+<div class="passage-grid">
+<article class="step passage-4 final-step"><div class="meta">Passage 4 • Résultat final</div><h2>Fusion complète</h2><p class="rule success">La liste entière est maintenant triée</p><div class="array final"><span class="cell locked">2</span><span class="cell locked">4</span><span class="cell locked">5</span><span class="cell locked">7</span><span class="cell locked">8</span></div></article>
+</div></section>
+</div></div></div>
+<div class="callout spaced-block final-callout"><strong>Conclusion intermédiaire :</strong> ces méthodes avancées montrent que plusieurs stratégies de tri existent, chacune avec son propre mécanisme de travail.</div>
+</div>
+</section>
+</div>
+</section>
+<section class="part" id="partie-6">
+<div class="part-header"><h2 class="part-title">Points clés à retenir</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Comparaison synthétique</h3>
+<div class="section-body">
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Méthode</th>
+<th>Mécanisme central</th>
+<th>Repère important</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tri à bulles</td>
+<td>Comparer puis échanger des voisins.</td>
+<td>On s’arrête quand aucun échange n’a lieu.</td>
+</tr>
+<tr>
+<td>Tri par sélection</td>
+<td>Chercher le plus petit élément restant.</td>
+<td>La fonction auxiliaire peut servir à localiser le minimum.</td>
+</tr>
+<tr>
+<td>Tri par insertion</td>
+<td>Insérer une valeur dans la partie déjà triée.</td>
+<td>Les éléments plus grands sont décalés vers la droite.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Mini synthèse</h3>
+<div class="section-body">
+<ul class="summary-list">
+<li>Le tri à bulles mise sur des échanges locaux répétés.</li>
+<li>Le tri par sélection place directement le plus petit élément disponible à la bonne position.</li>
+<li>Le tri par insertion construit une portion ordonnée progressivement.</li>
+<li>Le tri rapide s’appuie sur un pivot.</li>
+<li>Le tri par fusion repose sur la division puis la fusion de sous-listes triées.</li>
+</ul>
+</div>
+</section>
+</div>
+</section>
+<section class="card qcm-card" id="qcm-final"><h2>QCM final de validation</h2><p class="qcm-access-note">Utilise la touche Tab pour parcourir les choix puis valide avec le bouton final.</p><p class="qcm-intro">Réponds aux 10 questions ci-dessous, puis valide l’ensemble avec le bouton final. La réussite est obtenue à partir de <strong>6 bonnes réponses sur 10</strong>.</p><div id="qcmFinal"><div class="qcm-form qcm-block"><article class="qcm-question" data-correct="c" data-hint="Relis l’introduction de la leçon et l’objectif général du tri."><h3 class="qcm-question-title">Question 1 — Quel est le but principal d’un algorithme de tri dans cette leçon ?</h3><div class="qcm-options"><label class="qcm-option" for="q1-a"><input id="q1-a" name="q1" type="radio" value="a"/><span>Supprimer toutes les valeurs identiques d’une liste.</span></label><label class="qcm-option" for="q1-b"><input id="q1-b" name="q1" type="radio" value="b"/><span>Transformer une liste numérique en texte.</span></label><label class="qcm-option" for="q1-c"><input id="q1-c" name="q1" type="radio" value="c"/><span>Réorganiser une liste pour obtenir un ordre croissant.</span></label><label class="qcm-option" for="q1-d"><input id="q1-d" name="q1" type="radio" value="d"/><span>Calculer automatiquement la moyenne des éléments.</span></label></div></article><article class="qcm-question" data-correct="b" data-hint="Revois l’explication du tri à bulles."><h3 class="qcm-question-title">Question 2 — Dans le tri à bulles, quels éléments compare-t-on directement ?</h3><div class="qcm-options"><label class="qcm-option" for="q2-a"><input id="q2-a" name="q2" type="radio" value="a"/><span>Le premier et le dernier élément de la liste.</span></label><label class="qcm-option" for="q2-b"><input id="q2-b" name="q2" type="radio" value="b"/><span>Des éléments adjacents dans la liste.</span></label><label class="qcm-option" for="q2-c"><input id="q2-c" name="q2" type="radio" value="c"/><span>Tous les éléments en même temps.</span></label><label class="qcm-option" for="q2-d"><input id="q2-d" name="q2" type="radio" value="d"/><span>Seulement les éléments déjà triés.</span></label></div></article><article class="qcm-question" data-correct="d" data-hint="Relis l’algorithme du tri à bulles et le rôle du drapeau d’échange."><h3 class="qcm-question-title">Question 3 — À quoi sert l’indicateur d’échange dans le tri à bulles ?</h3><div class="qcm-options"><label class="qcm-option" for="q3-a"><input id="q3-a" name="q3" type="radio" value="a"/><span>À compter le nombre total d’éléments de la liste.</span></label><label class="qcm-option" for="q3-b"><input id="q3-b" name="q3" type="radio" value="b"/><span>À mémoriser la plus petite valeur de la liste.</span></label><label class="qcm-option" for="q3-c"><input id="q3-c" name="q3" type="radio" value="c"/><span>À stocker le dernier élément trié.</span></label><label class="qcm-option" for="q3-d"><input id="q3-d" name="q3" type="radio" value="d"/><span>À savoir si un passage a encore modifié la liste.</span></label></div></article><article class="qcm-question" data-correct="a" data-hint="Relis la partie sur le tri par sélection."><h3 class="qcm-question-title">Question 4 — Quelle est l’idée centrale du tri par sélection ?</h3><div class="qcm-options"><label class="qcm-option" for="q4-a"><input id="q4-a" name="q4" type="radio" value="a"/><span>Chercher le plus petit élément restant puis le placer à la bonne position.</span></label><label class="qcm-option" for="q4-b"><input id="q4-b" name="q4" type="radio" value="b"/><span>Échanger tous les voisins jusqu’à la fin sans vérifier.</span></label><label class="qcm-option" for="q4-c"><input id="q4-c" name="q4" type="radio" value="c"/><span>Couper la liste en deux à chaque étape.</span></label><label class="qcm-option" for="q4-d"><input id="q4-d" name="q4" type="radio" value="d"/><span>Insérer toujours le dernier élément au début de la liste.</span></label></div></article><article class="qcm-question" data-correct="c" data-hint="Reprends le pseudocode et la version Python du tri par sélection."><h3 class="qcm-question-title">Question 5 — Que renvoie la fonction auxiliaire trouver_min_index ?</h3><div class="qcm-options"><label class="qcm-option" for="q5-a"><input id="q5-a" name="q5" type="radio" value="a"/><span>La valeur moyenne de la sous-liste.</span></label><label class="qcm-option" for="q5-b"><input id="q5-b" name="q5" type="radio" value="b"/><span>Le nombre d’échanges à réaliser.</span></label><label class="qcm-option" for="q5-c"><input id="q5-c" name="q5" type="radio" value="c"/><span>L’indice du plus petit élément trouvé.</span></label><label class="qcm-option" for="q5-d"><input id="q5-d" name="q5" type="radio" value="d"/><span>La longueur de la liste triée.</span></label></div></article><article class="qcm-question" data-correct="b" data-hint="Relis l’explication du tri par insertion."><h3 class="qcm-question-title">Question 6 — Pourquoi le tri par insertion est-il intéressant selon la leçon ?</h3><div class="qcm-options"><label class="qcm-option" for="q6-a"><input id="q6-a" name="q6" type="radio" value="a"/><span>Parce qu’il ne compare jamais deux valeurs.</span></label><label class="qcm-option" for="q6-b"><input id="q6-b" name="q6" type="radio" value="b"/><span>Parce qu’il est particulièrement efficace pour des listes partiellement triées.</span></label><label class="qcm-option" for="q6-c"><input id="q6-c" name="q6" type="radio" value="c"/><span>Parce qu’il supprime automatiquement les doublons.</span></label><label class="qcm-option" for="q6-d"><input id="q6-d" name="q6" type="radio" value="d"/><span>Parce qu’il ne nécessite aucune variable de travail.</span></label></div></article><article class="qcm-question" data-correct="a" data-hint="Revois les étapes du tri par insertion."><h3 class="qcm-question-title">Question 7 — Dans le tri par insertion, que fait-on des éléments plus grands que la clé ?</h3><div class="qcm-options"><label class="qcm-option" for="q7-a"><input id="q7-a" name="q7" type="radio" value="a"/><span>On les décale vers la droite.</span></label><label class="qcm-option" for="q7-b"><input id="q7-b" name="q7" type="radio" value="b"/><span>On les remplace par zéro.</span></label><label class="qcm-option" for="q7-c"><input id="q7-c" name="q7" type="radio" value="c"/><span>On les supprime définitivement.</span></label><label class="qcm-option" for="q7-d"><input id="q7-d" name="q7" type="radio" value="d"/><span>On les envoie à la fin sans condition.</span></label></div></article><article class="qcm-question" data-correct="b" data-hint="Relis la partie « Tri rapide (Quick Sort) »."><h3 class="qcm-question-title">Question 8 — Quel mot-clé simplifie l’idée de base du tri rapide dans le cours ?</h3><div class="qcm-options"><label class="qcm-option" for="q8-a"><input id="q8-a" name="q8" type="radio" value="a"/><span>Fusion</span></label><label class="qcm-option" for="q8-b"><input id="q8-b" name="q8" type="radio" value="b"/><span>Pivot</span></label><label class="qcm-option" for="q8-c"><input id="q8-c" name="q8" type="radio" value="c"/><span>Indice</span></label><label class="qcm-option" for="q8-d"><input id="q8-d" name="q8" type="radio" value="d"/><span>Échange</span></label></div></article><article class="qcm-question" data-correct="d" data-hint="Relis la partie « Tri par fusion (Merge Sort) »."><h3 class="qcm-question-title">Question 9 — Quelle action caractérise le tri par fusion ?</h3><div class="qcm-options"><label class="qcm-option" for="q9-a"><input id="q9-a" name="q9" type="radio" value="a"/><span>Comparer seulement des éléments adjacents.</span></label><label class="qcm-option" for="q9-b"><input id="q9-b" name="q9" type="radio" value="b"/><span>Chercher un pivot unique puis tout permuter autour.</span></label><label class="qcm-option" for="q9-c"><input id="q9-c" name="q9" type="radio" value="c"/><span>Placer toujours le minimum à gauche sans division.</span></label><label class="qcm-option" for="q9-d"><input id="q9-d" name="q9" type="radio" value="d"/><span>Fusionner progressivement des morceaux déjà triés.</span></label></div></article><article class="qcm-question" data-correct="c" data-hint="Reprends la comparaison synthétique de la fin de la leçon."><h3 class="qcm-question-title">Question 10 — Quel algorithme construit progressivement une partie déjà ordonnée avant d’insérer chaque nouvel élément ?</h3><div class="qcm-options"><label class="qcm-option" for="q10-a"><input id="q10-a" name="q10" type="radio" value="a"/><span>Le tri à bulles.</span></label><label class="qcm-option" for="q10-b"><input id="q10-b" name="q10" type="radio" value="b"/><span>Le tri rapide.</span></label><label class="qcm-option" for="q10-c"><input id="q10-c" name="q10" type="radio" value="c"/><span>Le tri par insertion.</span></label><label class="qcm-option" for="q10-d"><input id="q10-d" name="q10" type="radio" value="d"/><span>Le tri par fusion.</span></label></div></article></div><div class="qcm-actions"><button class="qcm-submit" type="button">Valider le QCM</button></div></div></section><div aria-hidden="true" class="qcm-overlay" id="qcmOverlay">
+<div aria-labelledby="qcmModalTitle" aria-modal="true" class="qcm-modal failure" role="dialog">
+<div class="qcm-modal-label">Validation à reprendre</div>
+<h3 class="qcm-modal-title" id="qcmModalTitle">Résultat du QCM</h3>
+<p class="qcm-modal-text">Le message de résultat apparaîtra ici.</p>
+<div class="qcm-modal-hints" hidden="">
+<h4 class="qcm-modal-hints-title">Pistes de relecture</h4>
+<ul class="qcm-hints"></ul>
+</div>
+<div class="qcm-modal-actions">
+<button class="qcm-retry" type="button">Reprendre</button>
+<button class="qcm-close" type="button">Fermer</button>
+</div>
+</div>
+</div>
+<footer class="course-footer">
+<div class="course-footer-left">Auteur : © <a class="footer-author-link" href="droits.html">Anis Ghaieb</a> — Tous droits réservés</div>
+<div class="course-footer-right">2026</div>
+</footer>
+</main>
+<script src="assets/script.js"></script>
+</body>
+</html>
